@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Resource Hub</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0;
+      padding:0;
+      background: linear-gradient(135deg, #dcd6ff, #c5d8ff);
+      min-height: 100vh;
+    }
+
+    .page { display: none; }
+    .active { display: block; }
+
+    /* HEADER */
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding:20px 40px;
+      background:white;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .leaf-icon { height:28px; width:28px; color:#6C63FF; }
+
+    .auth-buttons button {
+      padding:10px 20px;
+      border:none;
+      border-radius:5px;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .login-btn-header {
+      background:transparent;
+      border:1px solid #aaa;
+      color:#333;
+    }
+
+    .signup-btn-header {
+      background:#6C63FF;
+      color:white;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .search-bar {
+      width:90%;
+      max-width:600px;
+      padding:15px;
+      font-size:18px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      outline:none;
+    }
+
+    .search-bar:focus {
+      border-color:#6C63FF;
+    }
+
+    /* LOGIN CARD */
+    .login-card {
+      background:white;
+      padding:40px;
+      width:90%;
+      max-width:400px;
+      border-radius:12px;
+      margin:40px auto;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .tab-container {
+      display:flex;
+      border:1px solid #ddd;
+      border-radius:5px;
+      margin-bottom:25px;
+      overflow:hidden;
+    }
+
+    .tab-button {
+      flex:1;
+      padding:12px;
+      border:none;
+      font-size:16px;
+      color:#555;
+      background:#f2f2f2;
+      cursor:pointer;
+    }
+
+    .tab-button.active {
+      background:#6C63FF;
+      color:white;
+    }
+
+    input {
+      width:100%;
+      padding:12px;
+      border:1px solid #bbb;
+      border-radius:5px;
+      margin-bottom:15px;
+      outline:none;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    input:focus {
+      border-color:#6C63FF;
+    }
+
+    button, .logout-btn {
+      padding:12px;
+      width:100%;
+      border:none;
+      border-radius:5px;
+      background:#6C63FF;
+      color:white;
+      cursor:pointer;
+      text-align:center;
+      display:block;
+      margin-bottom:10px;
+      font-size:16px;
+      box-shadow:0 3px 8px rgba(108, 99, 255, 0.3);
+    }
+
+    button:hover, .logout-btn:hover {
+      background:#574feb;
+    }
+
+    /* DASHBOARD */
+    .container {
+      background:white;
+      padding:20px;
+      width:80%;
+      margin:20px auto;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    ul { list-style:none; padding:0; }
+
+    li {
+      font-size:18px;
+      margin:10px 0;
+      color:#6C63FF;
+      cursor:pointer;
+      font-weight:bold;
+      padding:5px 0;
+    }
+
+    li:hover {
+      text-decoration:underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= HOME PAGE ================= -->
+<div id="home" class="page active">
+  <header class="main-header">
+    <svg class="leaf-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v-6h-2v6zm0-8h2V7h-2v2z"/>
+    </svg>
+
+    <div class="auth-buttons">
+      <button class="login-btn-header" onclick="showPage('login')">Login</button>
+      <button class="signup-btn-header" onclick="showPage('login')">Sign Up</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div>
+      <input type="text" class="search-bar" placeholder="Search for textbooks, papers, guides...">
+      <p style="color:#555; text-align:center;">Find the knowledge you need, fast.</p>
+    </div>
+  </main>
+</div>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="login" class="page">
+  <header class="main-header"><h2 style="color:#6C63FF;">Login / Sign Up</h2></header>
+
+  <div class="login-card">
+    <h2 style="color:#6C63FF;">Welcome</h2>
+
+    <div class="tab-container">
+      <button id="loginTab" class="tab-button active">Log In</button>
+      <button id="signupTab" class="tab-button">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <input type="text" id="loginEmail" placeholder="Email or Username">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()">Log In</button>
+      <p id="loginMsg" style="color:red;"></p>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" style="display:none;">
+      <input type="text" id="signupName" placeholder="Full Name">
+      <input type="text" id="signupEmail" placeholder="Email">
+      <input type="password" id="signupPassword" placeholder="Password">
+      <button onclick="signup()">Sign Up</button>
+      <p id="signupMsg" style="color:red;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboard" class="page">
+  <header class="main-header">
+    <h2 style="color:#6C63FF;">KL University Library Dashboard</h2>
+  </header>
+
+  <div class="container">
+    <h3 style="color:#333;">Subjects Available</h3>
+    <ul>
+      <li onclick="openSubject('Maths')">Maths</li>
+      <li onclick="openSubject('C Programming')">C Programming</li>
+      <li onclick="openSubject('DBMS')">DBMS</li>
+      <li onclick="openSubject('Front-End')">Front-End</li>
+      <li onclick="openSubject('English')">English</li>
+      <li onclick="openSubject('Sports')">Sports</li>
+      <li onclick="openSubject('Physics')">Physics</li>
+      <li onclick="openSubject('Chemistry')">Chemistry</li>
+      <li onclick="openSubject('Java Programming')">Java Programming</li>
+      <li onclick="openSubject('Data Structures')">Data Structures</li>
+      <li onclick="openSubject('Artificial Intelligence')">Artificial Intelligence</li>
+      <li onclick="openSubject('Machine Learning')">Machine Learning</li>
+      <li onclick="openSubject('Operating Systems')">Operating Systems</li>
+      <li onclick="openSubject('Computer Networks')">Computer Networks</li>
+    </ul>
+
+    <button class="logout-btn" onclick="showPage('home')">Logout</button>
+  </div>
+</div>
+
+<!-- ================= SUBJECT PAGE ================= -->
+<div id="subjectPage" class="page">
+  <header class="main-header">
+    <h2 id="subjectTitle" style="color:#6C63FF;"></h2>
+  </header>
+
+  <div class="container">
+    <h3>Subject Information</h3>
+    <p id="subjectInfo" style="font-size:18px;color:#555;"></p>
+  </div>
+
+  <div class="container">
+    <h3>Recommended Books</h3>
+    <ul id="bookList"></ul>
+  </div>
+
+  <button class="logout-btn" onclick="showPage('dashboard')">Back to Dashboard</button>
+</div>
+
+<!-- ================= FEEDBACK ================= -->
+<div id="feedback" class="container" style="margin-top:40px;">
+  <h2 style="color:#6C63FF; text-align:center;">Feedback Form</h2>
+
+  <form action="#">
+    <label>Your Name:</label>
+    <input type="text" required placeholder="Enter your name">
+
+    <label>Your Feedback:</label>
+    <textarea rows="5" required placeholder="Write your feedback..." style="width:100%; padding:10px; border-radius:5px; border:1px solid #bbb;"></textarea>
+
+    <button type="submit" style="margin-top:15px;">Submit Feedback</button>
+    <button class="logout-btn" onclick="showPage('dashboard')" type="button">Back to Dashboard</button>
+  </form>
+</div>
+
+<script>
+  const loginTab = document.getElementById("loginTab");
+  const signupTab = document.getElementById("signupTab");
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
+
+  loginTab.onclick = () => {
+    loginTab.classList.add("active");
+    signupTab.classList.remove("active");
+    loginForm.style.display = "block";
+    signupForm.style.display = "none";
+  };
+
+  signupTab.onclick = () => {
+    signupTab.classList.add("active");
+    loginTab.classList.remove("active");
+    signupForm.style.display = "block";
+    loginForm.style.display = "none";
+  };
+
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function login() {
+    const email = document.getElementById("loginEmail").value;
+    const msg = document.getElementById("loginMsg");
+
+    if(!email.includes("@")){
+      msg.innerText = "Invalid email!";
+      return;
+    }
+    msg.innerText = "";
+    showPage("dashboard");
+  }
+
+  function signup(){
+    document.getElementById("signupMsg").style.color = "green";
+    document.getElementById("signupMsg").innerText = "Account Created Successfully!";
+  }
+
+  const subjectData = {
+    "Maths": { info:"Mathematics covers calculus, algebra, trigonometry and statistics.", books:["Higher Engineering Mathematics – B.S. Grewal","Engineering Mathematics – Erwin Kreyszig"] },
+    "C Programming": { info:"C is a powerful programming language used for embedded systems and OS development.", books:["Let Us C – Yashwant Kanetkar","The C Programming Language – Dennis Ritchie"] },
+    "DBMS": { info:"DBMS deals with database design, SQL queries, and relational models.", books:["Database System Concepts – Korth","MySQL Reference Guide"] },
+    "Front-End": { info:"Front-end development uses HTML, CSS and JavaScript.", books:["HTML & CSS – Jon Duckett","JavaScript: The Good Parts"] },
+    "English": { info:"Covers communication, grammar and technical writing.", books:["Wren & Martin Grammar","Communication Skills – Sanjay Kumar"] },
+    "Sports": { info:"Sports promotes fitness, discipline and teamwork.", books:["Sports Training Principles","Physical Education Manual"] },
+    "Physics": { info:"Physics explains laws of motion, waves, forces and energy.", books:["Concepts of Physics – H.C. Verma","University Physics – Young"] },
+    "Chemistry": { info:"Introduction to organic, inorganic and physical chemistry.", books:["Organic Chemistry – Morrison Boyd","Engineering Chemistry – Jain"] },
+    "Java Programming": { info:"Java is an OOP language used for applications and Android development.", books:["Java Complete Reference – Herbert Schildt","Head First Java"] },
+    "Data Structures": { info:"Data structures include arrays, linked lists, trees, graphs, stacks and queues.", books:["Data Structures in C – Reema Thareja","Introduction to Algorithms – CLRS"] },
+    "Artificial Intelligence": { info:"AI covers reasoning, search algorithms, and intelligent systems.", books:["AI – Stuart Russell","Deep Learning – Ian Goodfellow"] },
+    "Machine Learning": { info:"ML includes supervised and unsupervised learning models.", books:["Hands-On ML – Aurélien Géron","Pattern Recognition – Bishop"] },
+    "Operating Systems": { info:"OS manages memory, processes, files and hardware.", books:["Operating System Concepts – Galvin","Modern OS – Tanenbaum"] },
+    "Computer Networks": { info:"Networks study communication, routing, IP, protocols and security.", books:["Computer Networks – Tanenbaum","Data Communication – Forouzan"] }
+  };
+
+  function openSubject(subject){
+    document.getElementById("subjectTitle").innerText = subject;
+    document.getElementById("subjectInfo").innerText = subjectData[subject].info;
+
+    let booksHTML = "";
+    subjectData[subject].books.forEach(b => {
+      booksHTML += `<li>${b}</li>`;
+    });
+
+    document.getElementById("bookList").innerHTML = booksHTML;
+
+    showPage("subjectPage");
+  }
+</script>
+
+</body>
+</html>
